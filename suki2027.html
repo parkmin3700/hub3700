@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박민 수험수기 이벤트</title>
+<meta name="description" content="박민독학재수학원 수험수기 & 성적 인증 이벤트 안내">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14284b; --blue:#2f5fd0; --sky:#eaf1ff; --gold:#e8a317;
+    --ink:#1d2433; --sub:#5b6577; --line:#e3e7ef; --bg:#f6f8fc; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',sans-serif;line-height:1.7;word-break:keep-all}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+
+  /* 헤더 */
+  .hero{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:48px 20px 56px;text-align:center}
+  .hero .tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);padding:4px 14px;border-radius:99px;font-size:13px;letter-spacing:.5px}
+  .hero h1{font-size:30px;font-weight:900;margin:16px 0 8px;line-height:1.35}
+  .hero h1 em{font-style:normal;color:#ffd36b}
+  .hero p{margin:0;opacity:.9;font-size:15px}
+
+  /* 카드 */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 22px;margin-top:18px;box-shadow:0 2px 8px rgba(20,40,75,.04)}
+  .wrap > .card:first-child{margin-top:-28px}
+  h2{font-size:19px;margin:0 0 14px;color:var(--navy);display:flex;align-items:center;gap:8px}
+  h2 .num{background:var(--blue);color:#fff;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+
+  /* 요약표 */
+  .info{width:100%;border-collapse:collapse;font-size:15px}
+  .info th{width:90px;text-align:left;color:var(--sub);font-weight:500;padding:9px 0;vertical-align:top}
+  .info td{padding:9px 0;border-bottom:1px dashed var(--line)}
+  .info tr:last-child td{border-bottom:0}
+
+  /* 질문 */
+  .q{background:var(--sky);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+  .q b{display:block;color:var(--blue);font-size:13px;margin-bottom:2px}
+  .q strong{font-size:16.5px;display:block}
+  .q span{display:block;color:var(--sub);font-size:14px;margin-top:4px}
+  .tip{font-size:14px;color:var(--sub);margin:8px 0 0}
+
+  /* 보상 */
+  .rewards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .rw{border:2px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .rw.best{border-color:var(--gold);background:#fffaf0}
+  .rw .lv{font-size:13px;color:var(--sub)}
+  .rw .gift{font-size:20px;font-weight:900;margin:6px 0 2px;color:var(--navy)}
+  .rw.best .gift{color:#b97800}
+  .rw .who{font-size:14px;color:var(--sub)}
+
+  /* 절차 */
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{position:relative;padding:0 0 16px 40px}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .steps li b{display:block}
+  .steps li span{color:var(--sub);font-size:14.5px}
+
+  ul.notes{margin:0;padding-left:18px;font-size:14.5px;color:var(--sub)}
+  ul.notes li{margin-bottom:6px}
+  ul.notes strong{color:var(--ink)}
+
+
+  /* 축하금 구간 */
+  .tiers{display:grid;gap:8px}
+  .tr{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .tr .amt{flex:none;width:72px;font-size:19px;font-weight:900;color:var(--navy)}
+  .tr .un b{display:block;font-size:15px}
+  .tr .un small{display:block;color:var(--sub);font-size:12.5px;line-height:1.5}
+  .tr.top{border:2px solid var(--gold);background:#fffaf0}.tr.top .amt{color:#b97800}
+  .tr.mid{background:#fffcf5}.tr.low{background:#f8faff}
+
+  /* 선배 수기 */
+  .reviews{display:grid;gap:12px}
+  .rv{border-left:4px solid var(--gold);background:#fffaf0;border-radius:10px;padding:14px 16px}
+  .rv .t{font-weight:700;color:var(--navy);font-size:15px}
+  .rv .m{font-size:12.5px;color:var(--sub);margin-bottom:4px}
+  .rv p{margin:0;font-size:14.5px}
+
+
+  /* 제출 폼 */
+  .form label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+  .form label small{color:var(--sub);font-weight:400}
+  .form input[type=text],.form input[type=tel],.form select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+  .form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .form .row label{margin-top:14px}
+  .drop{border:2px dashed #b9c6e4;border-radius:12px;padding:14px;background:var(--sky);font-size:14px}
+  .drop input{width:100%;font-size:14px}
+  .drop .fn{color:var(--blue);font-weight:500;margin-top:6px;word-break:break-all}
+  .agree{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--sub);margin:16px 0}
+  .agree input{margin-top:5px;flex:none}
+  .submit{width:100%;padding:14px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+  .submit:disabled{background:#9aa8c7;cursor:wait}
+  .msg{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:14.5px;display:none}
+  .msg.ok{display:block;background:#e9f8ef;color:#17663a}
+  .msg.err{display:block;background:#fdecec;color:#a12828}
+
+  /* 합격 대학 칸 */
+  .acc-title{font-size:15px;font-weight:700;color:var(--navy);margin:22px 0 4px}
+  .acc-title small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+  .acc{border:1px solid var(--line);border-radius:12px;padding:4px 14px 14px;margin-top:10px;background:#fbfcff}
+  .acc.main{border:2px solid var(--blue)}
+  .acc-h{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .acc-h b{font-size:14.5px}
+  .acc-h .badge{font-size:12px;background:var(--blue);color:#fff;border-radius:99px;padding:1px 8px}
+  .acc-h .del{margin-left:auto;border:0;background:none;color:#a12828;font:inherit;font-size:13px;cursor:pointer}
+  .add{width:100%;margin-top:10px;padding:11px;border:2px dashed #b9c6e4;border-radius:12px;background:#fff;color:var(--blue);font:inherit;font-weight:700;cursor:pointer}
+
+  /* 가·나·다군 지원 결과 */
+  .gun{border:1px solid var(--line);border-radius:12px;padding:4px 14px 14px;margin-top:10px;background:#fbfcff}
+  .gun-h{font-size:14.5px;font-weight:700;margin-top:10px}
+  .gun.skip .g-univ,.gun.skip .g-major{background:#f1f3f7;color:#9aa3b5}
+
+  /* 문의 */
+  .contact{text-align:center}
+  .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .btn{display:inline-block;padding:12px 20px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  footer{text-align:center;color:var(--sub);font-size:13px;margin-top:28px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="tag">2027학년도 대입 합격생 대상</span>
+  <h1>나의 수험 이야기,<br><em>수험수기</em>를 들려주세요</h1>
+  <p>질문 3개 · A4 반 장 · 성적표와 함께 제출하면 축하금을 드립니다</p>
+</header>
+
+<main class="wrap">
+
+  <section class="card">
+    <h2>📌 한눈에 보기</h2>
+    <table class="info">
+      <tr><th>대상</th><td>박민독학재수학원에서 공부한 졸업생(재수·N수) 중 2027학년도 대입 합격생</td></tr>
+      <tr><th>분량</th><td>A4 반 장 (약 600~800자)</td></tr>
+      <tr><th>제출물</th><td>수험수기 · 수능 성적표 · 합격증(합격한 대학 모두)</td></tr>
+      <tr><th>마감</th><td>2027. 2. 26.(금)까지</td></tr>
+      <tr><th>보상</th><td>합격 대학 그룹에 따라 커피 쿠폰 ~ 축하금 10만원</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>✍️ 이 3가지만 써 주세요</h2>
+    <div class="q">
+      <b>질문 1</b>
+      <strong>나는 이렇게 공부했다</strong>
+      <span>하루 공부 루틴, 과목별 공부법, 인강·교재 활용, 쉬는 날 보내는 법</span>
+    </div>
+    <div class="q">
+      <b>질문 2</b>
+      <strong>독재생활을 추억하며</strong>
+      <span>힘들 때 버티게 해준 것, 친구들과의 추억, 기억에 남는 순간</span>
+    </div>
+    <div class="q">
+      <b>질문 3</b>
+      <strong>후배들에게 한마디</strong>
+      <span>지금 막막한 후배에게 해주고 싶은 말, 꼭 알려주고 싶은 팁</span>
+    </div>
+    <p class="tip">💡 잘 쓰는 글보다 <strong>솔직한 경험</strong>이 더 좋습니다. 손글씨 사진도 괜찮아요.</p>
+  </section>
+
+  <section class="card">
+    <h2>🎁 보상</h2>
+    <div class="rw best" style="text-align:center">
+      <div class="lv">🎓 합격 축하금</div>
+      <div class="gift" style="font-size:26px">커피 쿠폰 ~ 10만원</div>
+      <div class="who">합격 대학 그룹에 따라 차등 지급</div>
+    </div>
+    <ul class="notes" style="margin-top:14px">
+      <li>합격 대학 그룹별 지급 기준은 학원 내부 기준에 따릅니다.</li>
+      <li>합격한 대학의 <strong>합격증을 모두</strong> 제출해 주세요. 그중 <strong>가장 높은 대학 1곳</strong> 기준으로 한 번만 드립니다.</li>
+      <li><strong>합격증·성적표 확인 후</strong> 지급합니다.</li>
+      <li>수기 내용이 조건(질문 3개 답변 · A4 반 장 분량)에 맞지 않으면 <strong>지급되지 않을 수 있습니다.</strong></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>📋 참여 방법</h2>
+    <ol class="steps">
+      <li><b>수험수기 작성</b><span>3가지 질문에 답해 A4 반 장 분량으로 작성 (한글·워드·손글씨 모두 가능)</span></li>
+      <li><b>성적표·합격증 준비</b><span>수능 성적통지표 사진 또는 조회 화면 캡처 + 합격한 대학 모두의 합격 화면 캡처</span></li>
+      <li><b>제출</b><span>아래 <strong>“여기서 바로 제출”</strong>에서 파일을 올리기 (제출은 이 페이지에서만 받습니다)</span></li>
+      <li><b>보상 수령</b><span>확인 후 1주일 안에 개별 연락드립니다</span></li>
+    </ol>
+  </section>
+
+  <section class="card" id="submit">
+    <h2>📤 여기서 바로 제출</h2>
+    <form class="form" id="f" novalidate>
+      <div class="row">
+        <div><label>이름</label><input type="text" name="name" placeholder="홍길동"></div>
+        <div><label>연락처</label><input type="tel" name="phone" placeholder="010-0000-0000"></div>
+      </div>
+      <label>수험수기 파일 <small>(한글·워드·PDF·사진)</small></label>
+      <div class="drop"><input type="file" name="essay" accept=".hwp,.hwpx,.doc,.docx,.pdf,.txt,image/*"><div class="fn"></div></div>
+
+      <label>수능 성적표 파일 <small>(사진·캡처·PDF)</small></label>
+      <div class="drop"><input type="file" name="score" accept=".pdf,image/*"><div class="fn"></div></div>
+
+      <div class="acc-title">합격 대학 <small>합격한 대학을 모두 적고, 대학마다 합격증을 올려 주세요</small></div>
+      <div id="accepts"></div>
+      <button type="button" class="add" id="addAcc">+ 합격 대학 추가</button>
+
+      <div class="acc-title">가·나·다군 지원 결과 <small>정시 원서를 넣은 대학의 결과를 군마다 적어 주세요 (원서를 안 넣은 군은 '지원 안 함')</small></div>
+      <div id="guns"></div>
+
+      <div class="agree"><input type="checkbox" id="ag"><label for="ag" style="margin:0;font-weight:400">수기를 이름 가림(예: 김○○) 처리하여 학원 블로그·홍보물에 싣는 것에 동의하며, 보상을 받은 후에는 삭제를 요청할 수 없음을 확인합니다. 지원 결과는 학원 상담 자료로 활용됩니다.</label></div>
+
+      <button class="submit" type="submit">제출하기</button>
+      <div class="msg" id="msg"></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>🔒 꼭 확인하세요</h2>
+    <ul class="notes">
+      <li>블로그에는 이름을 <strong>김○○</strong>처럼 가려서 올립니다. (예: ◇건국대 전기전자(정시) 합격수기◇ 김○○)</li>
+      <li>성적표의 <strong>이름·수험번호·생년월일은 가리고</strong> 올립니다. 가려서 보내주셔도 됩니다.</li>
+      <li>제출하신 수기는 학원 블로그·홍보물에 사용되며, <strong>보상을 받은 후에는 삭제를 요청할 수 없습니다.</strong></li>
+      <li>본인이 직접 쓴 글만 인정됩니다. 성적표는 원본 확인 후 보상이 지급됩니다.</li>
+    </ul>
+  </section>
+
+  <section class="card contact">
+    <h2 style="justify-content:center">📞 문의</h2>
+    <div>박민독학재수학원</div>
+    <div class="btns">
+      <a class="btn" href="tel:0626720521">062-672-0521</a>
+      <a class="btn alt" href="tel:01034913700">010-3491-3700</a>
+    </div>
+  </section>
+
+  <footer>© 박민독학재수학원</footer>
+</main>
+<script>
+/* ▼ Apps Script 배포 후 받은 웹 앱 주소를 따옴표 안에 붙여넣기 */
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwDmcs_XXNcVWefCLnh31N8QA6k6lrJ7fXRRt36zgs2VAan5eGVABVwAQeUcM22kGllcA/exec';
+const MAX_MB = 10;
+
+(function(){
+  const f = document.getElementById('f'), msg = document.getElementById('msg'), btn = f.querySelector('.submit');
+  const show = (t, ok) => { msg.className = 'msg ' + (ok ? 'ok' : 'err'); msg.textContent = t; };
+
+  // 파일 고르면 이름 표시 (새로 추가된 칸 포함)
+  f.addEventListener('change', e => {
+    const inp = e.target;
+    if (inp.type !== 'file') return;
+    inp.parentNode.querySelector('.fn').innerHTML = Array.from(inp.files)
+      .map(file => '✔ ' + file.name.replace(/</g,'&lt;') + ' (' + (file.size/1048576).toFixed(1) + 'MB)').join('<br>');
+  });
+
+  // 합격 대학 칸
+  const box = document.getElementById('accepts'), addBtn = document.getElementById('addAcc');
+  const MAX_ACC = 8;
+  const TIERS = ['인서울 메디컬 · 서연고','지역 메디컬 · 약대','서성한 · 이공특','중경외시 · 이화','그 외'];
+  const opt = arr => '<option value="">선택해 주세요</option>' + arr.map(t => '<option>' + t + '</option>').join('');
+  function addAcc(){
+    const isMain = box.children.length === 0;
+    const d = document.createElement('div');
+    d.className = 'acc' + (isMain ? ' main' : '');
+    d.innerHTML =
+      '<div class="acc-h"><b class="no"></b>' + (isMain ? '<span class="badge">가장 높은 대학</span>' : '<button type="button" class="del">삭제</button>') + '</div>' +
+      '<div class="row"><div><label>대학</label><input type="text" class="a-univ" placeholder="예: 건국대"></div>' +
+      '<div><label>학과</label><input type="text" class="a-major" placeholder="예: 전기전자"></div></div>' +
+      '<label>전형</label><select class="a-track">' + opt(['정시','수시']) + '</select>' +
+      (isMain ? '<label>이 대학의 그룹</label><select class="a-tier">' + opt(TIERS) + '</select>' : '') +
+      '<label>합격증</label><div class="drop"><input type="file" class="a-file" accept=".pdf,image/*"><div class="fn"></div></div>';
+    box.appendChild(d);
+    renumber();
+  }
+  function renumber(){
+    Array.from(box.children).forEach((d, i) => d.querySelector('.no').textContent = '합격 대학 ' + (i + 1));
+    addBtn.style.display = box.children.length >= MAX_ACC ? 'none' : '';
+  }
+  addBtn.addEventListener('click', addAcc);
+  box.addEventListener('click', e => { if (e.target.classList.contains('del')) { e.target.closest('.acc').remove(); renumber(); } });
+  addAcc();
+
+  // 가·나·다군 지원 결과 칸 (3줄 고정)
+  const gunBox = document.getElementById('guns');
+  const GUNS = ['가','나','다'];
+  const RESULTS = ['최초합격','추가합격','불합격','지원 안 함'];
+  function buildGuns(){
+    gunBox.innerHTML = GUNS.map(g =>
+      '<div class="gun"><div class="gun-h">' + g + '군</div>' +
+      '<div class="row"><div><label>대학</label><input type="text" class="g-univ" placeholder="예: 전남대"></div>' +
+      '<div><label>학과</label><input type="text" class="g-major" placeholder="예: 수학과"></div></div>' +
+      '<div class="row"><div><label>결과</label><select class="g-result">' + opt(RESULTS) + '</select></div>' +
+      '<div><label>예비번호 <small>(선택)</small></label><input type="text" class="g-wait" placeholder="예: 12"></div></div></div>'
+    ).join('');
+  }
+  gunBox.addEventListener('change', e => {
+    if (!e.target.classList.contains('g-result')) return;
+    const d = e.target.closest('.gun'), skip = e.target.value === '지원 안 함';
+    d.classList.toggle('skip', skip);
+    d.querySelectorAll('.g-univ,.g-major').forEach(x => { x.disabled = skip; if (skip) x.value = ''; });
+  });
+  buildGuns();
+
+  const toB64 = file => new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res({ name: file.name, type: file.type, data: String(r.result).split(',')[1] });
+    r.onerror = () => rej(new Error('파일을 읽지 못했습니다.'));
+    r.readAsDataURL(file);
+  });
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = n => (f.elements[n].value || '').trim();
+    if (!v('name') || !v('phone')) return show('이름과 연락처를 입력해 주세요.');
+    const essay = f.elements.essay.files[0], score = f.elements.score.files[0];
+    if (!essay || !score) return show('수기 파일과 성적표 파일을 모두 올려 주세요.');
+
+    const rows = Array.from(box.children).map((d, i) => ({
+      no: i + 1,
+      univ: d.querySelector('.a-univ').value.trim(),
+      major: d.querySelector('.a-major').value.trim(),
+      track: d.querySelector('.a-track').value,
+      tier: d.querySelector('.a-tier') ? d.querySelector('.a-tier').value : '',
+      file: d.querySelector('.a-file').files[0]
+    }));
+    for (const a of rows) {
+      if (!a.univ || !a.major || !a.track) return show('합격 대학 ' + a.no + '의 대학·학과·전형을 입력해 주세요.');
+      if (a.no === 1 && !a.tier) return show('합격 대학 1의 그룹을 선택해 주세요.');
+      if (!a.file) return show('합격 대학 ' + a.no + '의 합격증을 올려 주세요.');
+    }
+    const apply = Array.from(gunBox.children).map((d, i) => ({
+      gun: GUNS[i],
+      univ: d.querySelector('.g-univ').value.trim(),
+      major: d.querySelector('.g-major').value.trim(),
+      result: d.querySelector('.g-result').value,
+      wait: d.querySelector('.g-wait').value.trim()
+    }));
+    for (const g of apply) {
+      if (!g.result) return show(g.gun + '군 결과를 선택해 주세요.');
+      if (g.result !== '지원 안 함' && (!g.univ || !g.major)) return show(g.gun + '군 대학·학과를 입력해 주세요.');
+    }
+    const all = [essay, score, ...rows.map(a => a.file)];
+    for (const x of all) if (x.size > MAX_MB*1048576) return show(x.name + ' 파일이 ' + MAX_MB + 'MB를 넘습니다. 사진을 줄여서 올려 주세요.');
+    if (all.reduce((t, x) => t + x.size, 0) > 25*1048576) return show('파일 전체 크기가 25MB를 넘습니다. 사진을 줄여서 올려 주세요.');
+    if (!document.getElementById('ag').checked) return show('동의 체크를 해 주세요.');
+    if (!GAS_URL) return show('아직 제출 준비 중입니다. 학원으로 문의해 주세요.');
+
+    btn.disabled = true; btn.textContent = '올리는 중… 창을 닫지 마세요';
+    try {
+      const accepts = [];
+      for (const a of rows) accepts.push({ univ: a.univ, major: a.major, track: a.track, file: await toB64(a.file) });
+      const m = rows[0];
+      const payload = { name: v('name'), phone: v('phone'), univ: m.univ, major: m.major, track: m.track, tier: m.tier,
+                        essay: await toB64(essay), score: await toB64(score), accepts: accepts, apply: apply };
+      const r = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
+      const out = await r.json();
+      if (!out.ok) throw new Error(out.msg || '제출 실패');
+      f.reset(); f.querySelectorAll('.fn').forEach(x => x.textContent = '');
+      box.innerHTML = ''; addAcc(); buildGuns();
+      show('제출 완료! 확인 후 1주일 안에 연락드릴게요. 고생 많았어요 🎉', true);
+    } catch (err) {
+      show('제출이 안 됐어요: ' + err.message + ' — 다시 시도하거나 학원으로 문의해 주세요.');
+    } finally {
+      btn.disabled = false; btn.textContent = '제출하기';
+    }
+  });
+})();
+</script>
+</body>
+</html>
+
