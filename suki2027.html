@@ -195,7 +195,7 @@
     <form class="form" id="f" novalidate>
       <div class="row">
         <div><label>이름</label><input type="text" name="name" placeholder="홍길동"></div>
-        <div><label>연락처</label><input type="tel" name="phone" placeholder="010-0000-0000"></div>
+        <div><label>연락처</label><input type="tel" name="phone" inputmode="numeric" maxlength="13" placeholder="숫자만 입력 (예: 01012345678)"></div>
       </div>
       <label>수험수기 파일 <small>(한글·워드·PDF·사진)</small></label>
       <div class="drop"><input type="file" name="essay" accept=".hwp,.hwpx,.doc,.docx,.pdf,.txt,image/*"><div class="fn"></div></div>
@@ -323,10 +323,22 @@ const MAX_MB = 10;
     r.readAsDataURL(file);
   });
 
+  // 휴대폰 번호: 숫자만 쳐도 하이픈 자동 (010-1234-5678)
+  const fmtPhone = s => {
+    const d = String(s).replace(/\D/g, '').slice(0, 11);
+    if (d.length < 4) return d;
+    if (d.length < 8) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  };
+  f.elements.phone.addEventListener('input', e => { e.target.value = fmtPhone(e.target.value); });
+
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const v = n => (f.elements[n].value || '').trim();
     if (!v('name') || !v('phone')) return show('이름과 연락처를 입력해 주세요.');
+    f.elements.phone.value = fmtPhone(v('phone'));
+    if (!/^01\d-\d{3,4}-\d{4}$/.test(v('phone'))) return show('휴대폰 번호를 다시 확인해 주세요. (숫자만 입력하면 돼요)');
     const essay = f.elements.essay.files[0], score = f.elements.score.files[0];
     if (!essay || !score) return show('수기 파일과 성적표 파일을 모두 올려 주세요.');
 
