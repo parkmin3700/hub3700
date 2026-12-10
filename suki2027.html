@@ -125,7 +125,7 @@
 <header class="hero">
   <span class="tag">2027학년도 대입 합격생 대상</span>
   <h1>나의 수험 이야기,<br><em>수험수기</em>를 들려주세요</h1>
-  <p>질문 3개 · A4 반 장 · 성적표와 함께 제출하면 축하금을 드립니다</p>
+  <p>질문 3개 · A4 반 장 · 성적표와 함께 제출하면 축하 선물을 드립니다</p>
 </header>
 
 <main class="wrap">
@@ -134,15 +134,15 @@
     <h2>📌 한눈에 보기</h2>
     <table class="info">
       <tr><th>대상</th><td>박민독학재수학원에서 공부한 졸업생(재수·N수) 중 2027학년도 대입 합격생</td></tr>
-      <tr><th>분량</th><td>A4 반 장 (약 600~800자)</td></tr>
-      <tr><th>제출물</th><td>수험수기 · 수능 성적표 · 합격증(합격한 대학 모두)</td></tr>
+      <tr><th>제출물</th><td>수험수기(A4 반 장, 약 600~800자) · 수능 성적표 · 합격증(합격한 대학 모두)</td></tr>
       <tr><th>마감</th><td>2027. 2. 26.(금)까지</td></tr>
-      <tr><th>보상</th><td>합격 대학 그룹에 따라 커피 쿠폰 ~ 축하금 10만원</td></tr>
+      <tr><th>보상</th><td>합격 대학 그룹에 따라 커피 쿠폰 ~ 10만원 상품권</td></tr>
     </table>
   </section>
 
   <section class="card">
-    <h2>✍️ 이 3가지만 써 주세요</h2>
+    <h2>✍️ 수험수기는 이렇게 써 주세요</h2>
+    <p style="margin:-6px 0 14px;color:var(--sub);font-size:14px">아래 질문 3가지에 답하면 돼요</p>
     <div class="q">
       <b>질문 1</b>
       <strong>나는 이렇게 공부했다</strong>
@@ -164,13 +164,13 @@
   <section class="card">
     <h2>🎁 보상</h2>
     <div class="rw best" style="text-align:center">
-      <div class="lv">🎓 합격 축하금</div>
-      <div class="gift" style="font-size:26px">커피 쿠폰 ~ 10만원</div>
+      <div class="lv">🎓 합격 축하 선물</div>
+      <div class="gift" style="font-size:26px">커피 쿠폰 ~ 10만원 상품권</div>
       <div class="who">합격 대학 그룹에 따라 차등 지급</div>
     </div>
     <ul class="notes" style="margin-top:14px">
       <li>합격 대학 그룹별 지급 기준은 학원 내부 기준에 따릅니다.</li>
-      <li>합격한 대학의 <strong>합격증을 모두</strong> 제출해 주세요. 그중 <strong>가장 높은 대학 1곳</strong> 기준으로 한 번만 드립니다.</li>
+            <li>합격한 대학의 <strong>합격증을 모두</strong> 제출해 주세요. 그중 <strong>가장 높은 대학 1곳</strong> 기준으로 한 번만 드립니다.</li>
       <li><strong>합격증·성적표 확인 후</strong> 지급합니다.</li>
       <li>수기 내용이 조건(질문 3개 답변 · A4 반 장 분량)에 맞지 않으면 <strong>지급되지 않을 수 있습니다.</strong></li>
     </ul>
@@ -205,6 +205,11 @@
 
       <div class="acc-title">가·나·다군 지원 결과 <small>정시 원서를 넣은 대학의 결과를 군마다 적어 주세요 (원서를 안 넣은 군은 '지원 안 함')</small></div>
       <div id="guns"></div>
+
+      <div id="giftWrap">
+        <div class="acc-title">받고 싶은 상품권 <small>카카오톡으로 보내 드려요 (그룹이 '그 외'면 커피 쿠폰)</small></div>
+        <select id="gift"></select>
+      </div>
 
       <div class="agree"><input type="checkbox" id="ag"><label for="ag" style="margin:0;font-weight:400">수기를 이름 가림(예: 김○○) 처리하여 학원 블로그·홍보물에 싣는 것에 동의하며, 보상을 받은 후에는 삭제를 요청할 수 없음을 확인합니다. 지원 결과는 학원 상담 자료로 활용됩니다.</label></div>
 
@@ -254,7 +259,7 @@ const MAX_MB = 10;
   // 합격 대학 칸
   const box = document.getElementById('accepts'), addBtn = document.getElementById('addAcc');
   const MAX_ACC = 8;
-  const TIERS = ['인서울 메디컬 · 서연고','지역 메디컬 · 약대','서성한 · 이공특','중경외시 · 이화','그 외'];
+  const TIERS = ['의대·치대 · 서울대','한의대·약대·수의대 · 연고대 · KAIST·POSTECH','서성한 · GIST·DGIST·UNIST','중경외시 · 이화','건동홍 · 지거국 · 교대','그 외'];
   const opt = arr => '<option value="">선택해 주세요</option>' + arr.map(t => '<option>' + t + '</option>').join('');
   function addAcc(){
     const isMain = box.children.length === 0;
@@ -299,6 +304,14 @@ const MAX_MB = 10;
   });
   buildGuns();
 
+  // 받고 싶은 상품권 ('그 외' 그룹이면 숨김)
+  const GIFTS = ['백화점 상품권','올리브영 기프트카드','편의점 금액권(GS25·CU)'];
+  const giftSel = document.getElementById('gift'), giftWrap = document.getElementById('giftWrap');
+  giftSel.innerHTML = opt(GIFTS);
+  function mainTier(){ const t = box.querySelector('.a-tier'); return t ? t.value : ''; }
+  function syncGift(){ giftWrap.style.display = mainTier() === '그 외' ? 'none' : ''; }
+  box.addEventListener('change', e => { if (e.target.classList.contains('a-tier')) syncGift(); });
+
   const toB64 = file => new Promise((res, rej) => {
     const r = new FileReader();
     r.onload = () => res({ name: file.name, type: file.type, data: String(r.result).split(',')[1] });
@@ -337,6 +350,9 @@ const MAX_MB = 10;
       if (!g.result) return show(g.gun + '군 결과를 선택해 주세요.');
       if (g.result !== '지원 안 함' && (!g.univ || !g.major)) return show(g.gun + '군 대학·학과를 입력해 주세요.');
     }
+    const tier1 = rows[0] ? rows[0].tier : '';
+    const gift = tier1 === '그 외' ? '' : giftSel.value;
+    if (tier1 !== '그 외' && !gift) return show('받고 싶은 상품권을 선택해 주세요.');
     const all = [essay, score, ...rows.map(a => a.file)];
     for (const x of all) if (x.size > MAX_MB*1048576) return show(x.name + ' 파일이 ' + MAX_MB + 'MB를 넘습니다. 사진을 줄여서 올려 주세요.');
     if (all.reduce((t, x) => t + x.size, 0) > 25*1048576) return show('파일 전체 크기가 25MB를 넘습니다. 사진을 줄여서 올려 주세요.');
@@ -349,12 +365,12 @@ const MAX_MB = 10;
       for (const a of rows) accepts.push({ univ: a.univ, major: a.major, track: a.track, file: await toB64(a.file) });
       const m = rows[0];
       const payload = { name: v('name'), phone: v('phone'), univ: m.univ, major: m.major, track: m.track, tier: m.tier,
-                        essay: await toB64(essay), score: await toB64(score), accepts: accepts, apply: apply };
+                        essay: await toB64(essay), score: await toB64(score), accepts: accepts, apply: apply, gift: gift };
       const r = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
       const out = await r.json();
       if (!out.ok) throw new Error(out.msg || '제출 실패');
       f.reset(); f.querySelectorAll('.fn').forEach(x => x.textContent = '');
-      box.innerHTML = ''; addAcc(); buildGuns();
+      box.innerHTML = ''; addAcc(); buildGuns(); giftSel.value = ''; syncGift();
       show('제출 완료! 확인 후 1주일 안에 연락드릴게요. 고생 많았어요 🎉', true);
     } catch (err) {
       show('제출이 안 됐어요: ' + err.message + ' — 다시 시도하거나 학원으로 문의해 주세요.');
