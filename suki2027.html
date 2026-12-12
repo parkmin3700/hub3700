@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>박민독재 수험수기 이벤트</title>
-<meta name="description" content="2027 합격생 수험수기 제출 · 합격 대학 그룹에 따라 커피 쿠폰~10만원 상품권 · 마감 2027. 2. 26.">
+<meta name="description" content="2027 합격생 수험수기 제출 · 합격 대학 그룹에 따라 커피 쿠폰~30만원 상품권 · 마감 2027. 2. 26.">
 <meta property="og:title" content="박민독재 수험수기 이벤트">
-<meta property="og:description" content="2027 합격생 수험수기 제출 · 합격 대학 그룹에 따라 커피 쿠폰~10만원 상품권 · 마감 2027. 2. 26.">
+<meta property="og:description" content="2027 합격생 수험수기 제출 · 합격 대학 그룹에 따라 커피 쿠폰~30만원 상품권 · 마감 2027. 2. 26.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://parkmin3700.github.io/hub3700/suki2027.html">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -140,7 +140,7 @@
       <tr><th>대상</th><td>박민독학재수학원에서 공부한 졸업생(재수·N수) 중 2027학년도 대입 합격생</td></tr>
       <tr><th>제출물</th><td>수험수기(A4 반 장, 약 600~800자) · 수능 성적표 · 합격증(합격한 대학 모두)</td></tr>
       <tr><th>마감</th><td>2027. 2. 26.(금)까지</td></tr>
-      <tr><th>보상</th><td>합격 대학 그룹에 따라 커피 쿠폰 ~ 10만원 상품권</td></tr>
+      <tr><th>보상</th><td>합격 대학 그룹에 따라 커피 쿠폰 ~ 30만원 상품권</td></tr>
     </table>
   </section>
 
@@ -169,7 +169,7 @@
     <h2>🎁 보상</h2>
     <div class="rw best" style="text-align:center">
       <div class="lv">🎓 합격 축하 선물</div>
-      <div class="gift" style="font-size:26px">커피 쿠폰 ~ 10만원 상품권</div>
+      <div class="gift" style="font-size:26px">커피 쿠폰 ~ 30만원 상품권</div>
       <div class="who">합격 대학 그룹에 따라 차등 지급</div>
     </div>
     <ul class="notes" style="margin-top:14px">
@@ -309,7 +309,7 @@ const MAX_MB = 10;
   buildGuns();
 
   // 받고 싶은 상품권 ('그 외' 그룹이면 숨김)
-  const GIFTS = ['백화점 상품권','올리브영 기프트카드','편의점 금액권(GS25·CU)'];
+  const GIFTS = ['백화점 상품권','올리브영 기프트카드'];
   const giftSel = document.getElementById('gift'), giftWrap = document.getElementById('giftWrap');
   giftSel.innerHTML = opt(GIFTS);
   function mainTier(){ const t = box.querySelector('.a-tier'); return t ? t.value : ''; }
